@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Recuperação</title>
+</head>
+<body>
+<section id="resultados"></section>
+<script>
+    let numeros = [];
+
+    for (let i = 0; i < 5; i++) {
+        let num = Number(prompt(`Digite o ${i + 1}º número:`));
+        numeros.push(num);
+    }
+
+    let soma = 0;
+    for (let i = 0; i < numeros.length; i++) {
+        soma += numeros[i];
+    }
+    let media = soma / numeros.length;
+
+    let maior = numeros[0];
+    let menor = numeros[0];
+
+    for (let i = 1; i < numeros.length; i++) {
+        if (numeros[i] > maior) {
+            maior = numeros[i];
+        }
+        if (numeros[i] < menor) {
+            menor = numeros[i];
+        }
+    }
+    let sec = document.getElementById("resultados");
+    sec.innerHTML = `
+        <p>Soma dos números: ${soma}</p>
+        <p>Média: ${media}</p>
+        <p>Maior número: ${maior}</p>
+        <p>Menor número: ${menor}</p>`;
+</script>
+</body>
+</html>
